@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>王燕平 — AI产品经理</title>
+<meta name="description" content="问题驱动型AI产品经理，致力于用技术降低普通人获取专业信息的门槛">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700;900&family=Noto+Sans+SC:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ═══ RESET & BASE ═══ */
+*{margin:0;padding:0;box-sizing:border-box}
+::selection{background:#FF0000;color:#fff}
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-thumb{background:#0A0A0A}
+html{scroll-behavior:smooth}
+
+:root{
+  --bg:#F0EDE8;--white:#FFF;--black:#0A0A0A;--red:#FF0000;
+  --gray:#555;--grayL:#999;--border:#CCC;--grayBg:#E4E0DA;
+  --serif:'Noto Serif SC','Source Han Serif SC','STSong',serif;
+  --sans:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;
+  --mono:'JetBrains Mono','SF Mono','Consolas',monospace;
+}
+body{font-family:var(--sans);color:var(--black);background:var(--bg)}
+a{text-decoration:none;color:inherit}
+
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+/* ═══ NAV ═══ */
+.nav{position:fixed;top:0;left:0;right:0;height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;background:#F0EDE8F0;border-bottom:2px solid var(--black);z-index:100}
+.nav-logo{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:3px}
+.nav-logo .red{color:var(--red)}
+.nav-links{display:flex;height:100%}
+.nav-links a{font-family:var(--mono);font-size:10px;letter-spacing:1px;padding:0 14px;display:flex;align-items:center;border-left:1px solid var(--border);transition:background .2s}
+.nav-links a:hover{background:rgba(255,0,0,.04)}
+
+/* ═══ HERO ═══ */
+.hero{min-height:100vh;position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:0 48px;padding-top:46px}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero-content{position:relative;z-index:2;max-width:640px;flex:1;display:flex;flex-direction:column;justify-content:center;padding:40px 0}
+.hero-tag{font-family:var(--mono);font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--red);margin-bottom:16px}
+.hero-title{font-family:var(--serif);font-size:clamp(48px,7vw,96px);font-weight:900;line-height:.95;letter-spacing:-2px;margin-bottom:16px;white-space:pre-line}
+.hero-desc{font-family:var(--sans);font-size:16px;color:var(--gray);line-height:1.9;max-width:460px}
+.hero-tabs{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,1fr)}
+.hero-tab{padding:14px 16px;border:2px solid var(--black);margin-right:-2px;background:transparent;color:var(--black);cursor:pointer;font-family:var(--mono);font-size:10px;letter-spacing:1px;text-align:left;transition:all .3s}
+.hero-tab.active{background:var(--red);color:#fff}
+.hero-tab .num{font-weight:700;margin-bottom:2px}
+.hero-progress{position:relative;z-index:2;height:3px;background:var(--border)}
+.hero-progress-bar{height:100%;background:var(--red);transition:width .5s}
+
+/* ═══ JOURNEY ═══ */
+.journey{border-top:2px solid var(--black);padding:60px 48px;background:var(--white)}
+.section-title{font-family:var(--serif);font-size:clamp(36px,5vw,56px);font-weight:900;line-height:1.1;letter-spacing:-2px;margin-bottom:48px}
+.section-title .dot{color:var(--red)}
+.timeline{position:relative;padding-left:40px;max-width:640px}
+.timeline-line{position:absolute;left:15px;top:8px;bottom:8px;width:1px;background:var(--border)}
+.timeline-item{margin-bottom:36px;position:relative}
+.timeline-diamond{position:absolute;left:-31px;top:6px;width:10px;height:10px;border:2px solid var(--border);background:var(--white);transform:rotate(45deg);transition:all .3s}
+.timeline-item.active .timeline-diamond{width:14px;height:14px;left:-33px;border-color:var(--red);background:var(--red)}
+.timeline-era{font-family:var(--mono);font-size:10px;color:var(--grayL);letter-spacing:1px;margin-bottom:4px}
+.timeline-item.active .timeline-era{color:var(--red)}
+.timeline-co{font-family:var(--serif);font-size:26px;font-weight:900;line-height:1.2;margin-bottom:4px}
+.timeline-item.active .timeline-co{color:var(--red)}
+.timeline-role{font-family:var(--sans);font-size:13px;color:var(--gray);font-weight:500;margin-bottom:4px}
+.timeline-note{font-family:var(--sans);font-size:13px;color:var(--grayL);line-height:1.7}
+
+/* ═══ SKILLS ═══ */
+.skills{border-top:2px solid var(--black);background:var(--black);color:var(--bg);padding:60px 48px}
+.skills .section-title{margin-bottom:8px}
+.skills-sub{font-family:var(--sans);font-size:14px;color:var(--grayL);margin-bottom:36px}
+.skills-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+.skill-card{padding:24px 20px;border:1px solid rgba(255,255,255,.08);transition:background .2s}
+.skill-card:hover{background:rgba(255,0,0,.04)}
+.skill-cat{font-family:var(--mono);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--red);margin-bottom:12px}
+.skill-item{font-family:var(--sans);font-size:13px;color:var(--grayL);line-height:2.2;padding-left:12px;position:relative}
+.skill-item::before{content:'';position:absolute;left:0;top:11px;width:4px;height:4px;background:var(--red)}
+
+/* ═══ PROJECTS ═══ */
+.projects{border-top:2px solid var(--black)}
+.proj-nav{display:flex;border-bottom:2px solid var(--black);position:sticky;top:46px;z-index:50;background:var(--bg)}
+.proj-nav-btn{padding:12px 16px;border:none;background:transparent;cursor:pointer;font-family:var(--mono);font-size:18px;color:var(--black)}
+.proj-nav-btn.disabled{color:var(--border);cursor:default}
+.proj-nav-btn:first-child{border-right:1px solid var(--border)}
+.proj-nav-btn:last-child{border-left:1px solid var(--border)}
+.proj-nav-center{flex:1;display:flex;align-items:center;justify-content:center;gap:16px;font-family:var(--mono);font-size:12px}
+.proj-nav-num{font-weight:700;font-size:24px}
+.proj-nav-title{font-family:var(--serif);font-size:20px;font-weight:700}
+.proj-dots{display:flex;justify-content:center;gap:6px;padding:10px 0;border-bottom:1px solid var(--border)}
+.proj-dot{width:8px;height:8px;border:1.5px solid var(--black);background:transparent;cursor:pointer;padding:0;transition:all .3s}
+.proj-dot.active{width:28px}
+
+/* Project cover */
+.proj-cover{position:relative;overflow:hidden;height:320px;display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--border)}
+.proj-cover-deco{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.proj-cover-deco .outer{width:120px;height:120px;border:1.5px solid rgba(255,255,255,.1);transform:rotate(45deg)}
+.proj-cover-deco .inner{position:absolute;width:80px;height:80px;border:1px solid rgba(255,255,255,.06);transform:rotate(45deg)}
+.proj-cover-text{position:relative;z-index:2;text-align:center}
+.proj-cover-num{font-family:var(--mono);font-size:64px;font-weight:700;color:rgba(255,255,255,.06);line-height:1}
+.proj-cover-label{font-family:var(--mono);font-size:9px;letter-spacing:2px;color:rgba(255,255,255,.4);text-transform:uppercase;margin-top:8px}
+.proj-cover-hint{font-family:var(--mono);font-size:8px;color:rgba(255,255,255,.2);margin-top:4px}
+
+/* Metrics */
+.proj-metrics{display:grid;border-bottom:1px solid var(--border)}
+.proj-metric{padding:18px 20px;text-align:center;border-right:1px solid var(--border)}
+.proj-metric:last-child{border-right:none}
+.proj-metric-val{font-family:var(--mono);font-size:32px;font-weight:700;letter-spacing:-1px;line-height:1}
+.proj-metric-label{font-family:var(--mono);font-size:9px;color:var(--grayL);letter-spacing:2px;text-transform:uppercase;margin-top:4px}
+
+/* Body */
+.proj-body{padding:40px 48px}
+.proj-badges{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:20px}
+.proj-badge{font-family:var(--mono);font-size:9px;letter-spacing:2px;padding:3px 8px;border:1px solid}
+.proj-cols{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-bottom:28px}
+.proj-col-title{font-family:var(--mono);font-size:9px;letter-spacing:3px;padding-bottom:6px;margin-bottom:10px;display:inline-block;text-transform:uppercase}
+.proj-col-text{font-family:var(--sans);font-size:14px;line-height:2;color:var(--gray)}
+.proj-step{display:flex;gap:8px;padding:6px 0;border-bottom:1px solid var(--border);align-items:baseline}
+.proj-step-num{font-family:var(--mono);font-size:10px;font-weight:700}
+.proj-step-text{font-family:var(--sans);font-size:13px;line-height:1.7;color:var(--gray)}
+.proj-result{padding:16px 20px;border-left:4px solid;margin-bottom:24px}
+.proj-result-label{font-family:var(--mono);font-size:8px;letter-spacing:2px;margin-bottom:4px;text-transform:uppercase}
+.proj-result-text{font-family:var(--sans);font-size:14px;line-height:1.8;color:var(--black)}
+.proj-tags{display:flex;flex-wrap:wrap;margin-bottom:24px}
+.proj-tag{font-family:var(--mono);font-size:10px;padding:5px 12px;border:1px solid var(--black);margin-right:-1px;margin-bottom:-1px}
+.proj-gallery-title{font-family:var(--mono);font-size:9px;letter-spacing:3px;padding-bottom:6px;margin-bottom:6px;display:inline-block;text-transform:uppercase}
+.proj-gallery-hint{font-family:var(--sans);font-size:11px;color:var(--grayL);margin-bottom:12px}
+.proj-gallery{display:grid;grid-template-columns:repeat(3,1fr)}
+.proj-gallery-item{aspect-ratio:4/3;border:2px solid var(--black);margin-right:-2px;margin-bottom:-2px;position:relative;background:var(--white);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.proj-gallery-item .deco{width:36px;height:36px;border:1px solid rgba(0,0,0,.08);transform:rotate(45deg)}
+.proj-gallery-item .bg-num{position:absolute;font-family:var(--mono);font-size:36px;font-weight:700;color:rgba(10,10,10,.015)}
+.proj-gallery-item .caption{position:absolute;bottom:0;left:0;right:0;padding:18px 8px 6px;background:linear-gradient(transparent,#fffc)}
+.proj-gallery-item .caption-title{font-family:var(--mono);font-size:8px;letter-spacing:1px;text-transform:uppercase}
+.proj-gallery-item .caption-desc{font-family:var(--sans);font-size:10px;color:var(--gray)}
+
+/* ═══ ARTICLES ═══ */
+.articles{border-top:2px solid var(--black);padding:60px 48px;background:var(--white)}
+.articles-sub{font-family:var(--sans);font-size:14px;color:var(--grayL);margin-bottom:28px}
+.articles-grid{display:grid;grid-template-columns:repeat(3,1fr)}
+.article-card{display:block;border:2px solid var(--black);margin-right:-2px;margin-bottom:-2px;padding:24px 20px;background:var(--white);transition:all .2s;position:relative}
+.article-card:hover{background:var(--black);color:var(--white)}
+.article-card.video:hover{background:var(--red);color:var(--white)}
+.article-type{font-family:var(--mono);font-size:9px;letter-spacing:2px;margin-bottom:8px;text-transform:uppercase;opacity:.5}
+.article-title{font-family:var(--serif);font-size:18px;font-weight:700;line-height:1.3;margin-bottom:8px}
+.article-desc{font-family:var(--sans);font-size:12px;opacity:.6}
+.article-arrow{position:absolute;top:20px;right:20px;font-family:var(--mono);font-size:14px}
+
+/* ═══ BELIEF ═══ */
+.belief{border-top:2px solid var(--black);padding:100px 48px;background:var(--bg);position:relative}
+.belief-quote{position:absolute;top:-30px;left:48px;font-family:var(--serif);font-size:clamp(160px,22vw,300px);font-weight:900;color:rgba(255,0,0,.024);line-height:1;user-select:none;pointer-events:none}
+.belief-inner{max-width:580px;position:relative;z-index:2}
+.belief-tag{font-family:var(--mono);font-size:9px;letter-spacing:3px;color:var(--red);margin-bottom:24px;border-bottom:2px solid var(--red);padding-bottom:6px;display:inline-block;text-transform:uppercase}
+.belief-headline{font-family:var(--serif);font-size:clamp(22px,3vw,36px);line-height:1.7;margin-bottom:20px}
+.belief-headline strong{color:var(--red);font-weight:900}
+.belief-body{font-family:var(--sans);font-size:15px;line-height:2.2;color:var(--gray);margin-bottom:36px}
+.belief-links{display:flex;margin-bottom:32px}
+.belief-link{font-family:var(--mono);font-size:11px;padding:10px 20px;border:2px solid var(--black);margin-right:-2px;transition:all .2s}
+.belief-link:hover{background:var(--red);color:var(--white);border-color:var(--red)}
+.belief-copy{font-family:var(--mono);font-size:10px;color:var(--grayL);letter-spacing:2px}
+
+/* ═══ HIDDEN PROJECT PANELS ═══ */
+.proj-panel{display:none}
+.proj-panel.active{display:block}
+
+/* ═══ MOBILE ═══ */
+@media(max-width:768px){
+  .nav-links a{font-size:8px;padding:0 8px}
+  .hero{padding:0 20px;padding-top:46px}
+  .hero-title{font-size:clamp(36px,10vw,60px)}
+  .hero-desc{font-size:14px}
+  .hero-tab{padding:10px 8px;font-size:8px}
+  .journey{padding:48px 20px}
+  .section-title{font-size:clamp(28px,8vw,40px);margin-bottom:32px}
+  .timeline{padding-left:32px}
+  .timeline-line{left:11px}
+  .timeline-diamond{left:-27px}
+  .timeline-item.active .timeline-diamond{left:-29px}
+  .timeline-co{font-size:20px}
+  .timeline-item{margin-bottom:28px}
+  .skills{padding:48px 20px}
+  .skills-sub{margin-bottom:24px}
+  .skills-grid{grid-template-columns:1fr}
+  .skill-card{padding:20px 16px}
+  .proj-nav-center{gap:8px}
+  .proj-nav-num{font-size:18px}
+  .proj-nav-title{font-size:14px}
+  .proj-cover{height:200px}
+  .proj-cover-deco .outer{width:80px;height:80px}
+  .proj-cover-deco .inner{width:50px;height:50px}
+  .proj-cover-num{font-size:32px}
+  .proj-metric{padding:12px 8px}
+  .proj-metric-val{font-size:22px}
+  .proj-metric-label{font-size:7px}
+  .proj-body{padding:24px 20px}
+  .proj-cols{grid-template-columns:1fr;gap:24px}
+  .proj-gallery{grid-template-columns:repeat(2,1fr)}
+  .articles{padding:48px 20px}
+  .articles-grid{grid-template-columns:1fr}
+  .article-card{padding:16px}
+  .article-title{font-size:16px}
+  .article-arrow{top:16px;right:16px}
+  .belief{padding:60px 20px}
+  .belief-quote{left:20px;font-size:clamp(120px,30vw,200px)}
+  .belief-links{flex-wrap:wrap}
+  .belief-link{margin-bottom:-2px}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ NAV ═══ -->
+<nav class="nav">
+  <span class="nav-logo"><span class="red">AI</span>—PM</span>
+  <div class="nav-links">
+    <a href="#hero">首页</a>
+    <a href="#journey">旅程</a>
+    <a href="#skills">能力</a>
+    <a href="#projects">项目</a>
+    <a href="#articles">文章</a>
+    <a href="#belief">信念</a>
+  </div>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section id="hero" class="hero">
+  <canvas id="heroCanvas"></canvas>
+  <div class="hero-content">
+    <div class="hero-tag">Portfolio 2025_</div>
+    <h1 class="hero-title" id="heroTitle">问题驱动型
+AI 产品经理</h1>
+    <p class="hero-desc" id="heroDesc">专注用 AI 技术降低普通人获取专业信息的门槛。沟通时有「E」之灵动，钻研时有「I」之严谨。</p>
+  </div>
+  <div class="hero-tabs" id="heroTabs">
+    <button class="hero-tab active" data-idx="0"><div class="num">01</div>我是谁</button>
+    <button class="hero-tab" data-idx="1"><div class="num">02</div>做了什么</button>
+    <button class="hero-tab" data-idx="2"><div class="num">03</div>跨了哪些行业</button>
+    <button class="hero-tab" data-idx="3"><div class="num">04</div>想做什么</button>
+  </div>
+  <div class="hero-progress"><div class="hero-progress-bar" id="heroBar" style="width:25%"></div></div>
+</section>
+
+<!-- ═══ JOURNEY ═══ -->
+<section id="journey" class="journey">
+  <h2 class="section-title">职业<span class="dot">·</span>旅程</h2>
+  <div class="timeline">
+    <div class="timeline-line"></div>
+    <div class="timeline-item">
+      <div class="timeline-diamond"></div>
+      <div class="timeline-era">起点</div>
+      <div class="timeline-co">网易云音乐</div>
+      <div class="timeline-role">音乐产品运营</div>
+      <div class="timeline-note">原创歌曲大赛全周期管理，对接张韶涵、黄龄等音乐人，精细化内容运营</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-diamond"></div>
+      <div class="timeline-era">深耕</div>
+      <div class="timeline-co">ETU 体验咨询</div>
+      <div class="timeline-role">品牌策划 / 用研</div>
+      <div class="timeline-note">95后信用卡用研，Anker 官网 VoC 架构，招行体验设计，工信部峰会</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-diamond"></div>
+      <div class="timeline-era">跨界</div>
+      <div class="timeline-co">百济 & 默沙东</div>
+      <div class="timeline-role">数字化产品策划</div>
+      <div class="timeline-note">企微社区重构 UGC 3x，AI 设计大赛，默沙东全年官微策略</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-diamond"></div>
+      <div class="timeline-era">硬核</div>
+      <div class="timeline-co">极飞科技</div>
+      <div class="timeline-role">产品传播负责人</div>
+      <div class="timeline-note">无人机/软件全链路，跨 4 部门统筹专利手册，UGC 百万播放</div>
+    </div>
+    <div class="timeline-item active">
+      <div class="timeline-diamond"></div>
+      <div class="timeline-era">NOW</div>
+      <div class="timeline-co">独立 AI 产品</div>
+      <div class="timeline-role">产品负责人</div>
+      <div class="timeline-note">打工者工具包 0→1，RAG + 大模型 + 全栈，5000+ 用户</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SKILLS ═══ -->
+<section id="skills" class="skills">
+  <h2 class="section-title">核心能力</h2>
+  <p class="skills-sub">兼具「0-1 硬核产品落地」与「大厂全域运营」的复合型产品专家</p>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-cat">AI 产品</div>
+      <div class="skill-item">大模型 API</div>
+      <div class="skill-item">RAG 增强检索</div>
+      <div class="skill-item">Prompt Engineering</div>
+      <div class="skill-item">NLP 意图识别</div>
+      <div class="skill-item">模型评估指标</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-cat">产品管理</div>
+      <div class="skill-item">需求分析 & PRD</div>
+      <div class="skill-item">KANO 模型</div>
+      <div class="skill-item">用户旅程</div>
+      <div class="skill-item">敏捷迭代</div>
+      <div class="skill-item">数据驱动决策</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-cat">技术能力</div>
+      <div class="skill-item">Python / FastAPI</div>
+      <div class="skill-item">SQLite</div>
+      <div class="skill-item">微信小程序</div>
+      <div class="skill-item">Vibe Coding</div>
+      <div class="skill-item">Figma Make</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-cat">跨职能</div>
+      <div class="skill-item">技术降维翻译</div>
+      <div class="skill-item">多团队统筹</div>
+      <div class="skill-item">发布全链路</div>
+      <div class="skill-item">深度用研</div>
+      <div class="skill-item">竞品分析</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PROJECTS ═══ -->
+<section id="projects" class="projects">
+  <!-- Project nav -->
+  <div class="proj-nav">
+    <button class="proj-nav-btn disabled" id="projPrev" onclick="changeProject(-1)">◀</button>
+    <div class="proj-nav-center">
+      <span class="proj-nav-num" id="projNum" style="color:#FF0000">01</span>
+      <span class="proj-nav-title" id="projTitle">打工者生存工具包</span>
+      <span style="color:var(--grayL);font-size:11px" id="projCount">1/4</span>
+    </div>
+    <button class="proj-nav-btn" id="projNext" onclick="changeProject(1)">▶</button>
+  </div>
+  <!-- Dots -->
+  <div class="proj-dots" id="projDots">
+    <button class="proj-dot active" style="background:#FF0000" onclick="goProject(0)"></button>
+    <button class="proj-dot" onclick="goProject(1)"></button>
+    <button class="proj-dot" onclick="goProject(2)"></button>
+    <button class="proj-dot" onclick="goProject(3)"></button>
+  </div>
+
+  <!-- Project 01 -->
+  <div class="proj-panel active" data-proj="0">
+    <div class="proj-cover" style="background:linear-gradient(135deg,#1a0808,#2a0f18 50%,#180a20)">
+      <div class="proj-cover-deco"><div class="outer"></div><div class="inner"></div></div>
+      <div class="proj-cover-text">
+        <div class="proj-cover-num">01</div>
+        <div class="proj-cover-label">AI 法律工具小程序</div>
+        <div class="proj-cover-hint">* 替换为真实项目照片</div>
+      </div>
+    </div>
+    <div class="proj-metrics" style="grid-template-columns:repeat(4,1fr)">
+      <div class="proj-metric"><div class="proj-metric-val" style="color:#FF0000">5,000+</div><div class="proj-metric-label">用户</div></div>
+      <div class="proj-metric"><div class="proj-metric-val" style="color:#FF0000">300+</div><div class="proj-metric-label">周活</div></div>
+      <div class="proj-metric"><div class="proj-metric-val" style="color:#FF0000">20+</div><div class="proj-metric-label">深访</div></div>
+      <div class="proj-metric"><div class="proj-metric-val" style="color:#FF0000">6×</div><div class="proj-metric-label">迭代</div></div>
+    </div>
+    <div class="proj-body">
+      <div class="proj-badges">
+        <span class="proj-badge" style="color:#FF0000;border-color:#FF0000">AI 法律科技 · 微信小程序</span>
+        <span class="proj-badge" style="color:var(--grayL);border-color:var(--border)">产品负责人 & 独立开发者 · 2024.06 — 至今</span>
+      </div>
+      <div class="proj-cols">
+        <div>
+          <div class="proj-col-title" style="color:#FF0000;border-bottom:1px solid #FF0000">背景与挑战</div>
+          <p class="proj-col-text">面向 2 亿灵活就业者的 AI 法律工具。劳动法条文晦涩，目标用户文化水平参差。用 AI 把法律黑话降维翻译成可操作工具。</p>
+        </div>
+        <div>
+          <div class="proj-col-title" style="color:#FF0000;border-bottom:1px solid #FF0000">方法与行动</div>
+          <div class="proj-step"><span class="proj-step-num" style="color:#FF0000">01</span><span class="proj-step-text">深访 20+ 劳动者，KANO 需求分级</span></div>
+          <div class="proj-step"><span class="proj-step-num" style="color:#FF0000">02</span><span class="proj-step-text">AI 问答 + RAG 检索增强系统</span></div>
+          <div class="proj-step"><span class="proj-step-num" style="color:#FF0000">03</span><span class="proj-step-text">3 种 Prompt 策略 A/B 对比</span></div>
+          <div class="proj-step"><span class="proj-step-num" style="color:#FF0000">04</span><span class="proj-step-text">13 种法律计算器 (FastAPI+SQLite)</span></div>
+          <div class="proj-step"><span class="proj-step-num" style="color:#FF0000">05</span><span class="proj-step-text">智能文书生成引擎</span></div>
+          <div class="proj-step"><span class="proj-step-num" style="color:#FF0000">06</span><span class="proj-step-text">2周/版敏捷，行为数据驱动优化</span></div>
+        </div>
+      </div>
+      <div class="proj-result" style="border-color:#FF0000;background:rgba(255,0,0,.024)">
+        <div class="proj-result-label" style="color:#FF0000">Results</div>
+        <p class="proj-result-text">5000+ 用户，周活 300+。多名用户成功追回欠薪。验证 AI 法律科技产品化可行性。</p>
+      </div>
+      <div class="proj-tags">
+        <span class="proj-tag">RAG</span><span class="proj-tag">LLM API</span><span class="proj-tag">Prompt</span><span class="proj-tag">KANO</span><span class="proj-tag">FastAPI</span><span class="proj-tag">全栈</span>
+      </div>
+      <div class="proj-gallery-title" style="color:#FF0000;border-bottom:1px solid #FF0000">Gallery</div>
+      <p class="proj-gallery-hint">* 替换为真实项目截图</p>
+      <div class="proj-gallery">
+        <div class="proj-gallery-item"><div class="deco"></div><div class="bg-num">01</div><div class="caption"><div class="caption-title" style="color:#FF0000">小程序首页</div><div class="caption-desc">AI 问答入口</div></div></div>
+        <div class="proj-gallery-item"><div class="deco"></div><div class="bg-num">02</div><div class="caption"><div class="caption-title" style="color:#FF0000">法律计算器</div><div class="caption-desc">13种专业工具</div></div></div>
+        <div class="proj-gallery-item"><div class="deco"></div><div class="bg-num">03</div><div class="caption"><div class="caption-title" style="color:#FF0000">文书生成</div><div class="caption-desc">仲裁申请模板</div></div></div>
+        <div class="proj-gallery-item"><div class="deco"></div><div class="bg-num">04</div><div class="caption"><div class="caption-title" style="color:#FF0000">法条知识库</div><div class="caption-desc">31条+17场景</div></div></div>
+        <div class="proj-gallery-item"><div class="deco"></div><div class="bg-num">05</div><div class="caption"><div class="caption-title" style="color:#FF0000">用户访谈</div><div class="caption-desc">深度访谈记录</div></div></div>
+        <div class="proj-gallery-item"><div class="deco"></div><div class="bg-num">06</div><div class="caption"><div class="caption-title" style="color:#FF0000">KANO模型</div><div class="caption-desc">需求优先级</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Project 02 -->
+  <div class="proj-panel" data-proj="1">
+    <div class="proj-cover" style="background:linear-gradient(135deg,#040F08,#0A1F15 50%,#081A20)">
+      <div class="proj-cover-deco"><div class="outer"></div><div class="inner"></div></div>
+      <div class="proj-cover-text">
+        <div class="proj-cover-num">02</div>
+        <div class="proj-cover-label">农业科技 · 无人机产品线</div>
+        <div class="proj-cover-hint">* 替换为真实项目照片</div>
+      </div>
+    </div>
+    <div class="proj-metrics" style="grid-template-columns:repeat(4,1fr)">
+      <div class="proj-metric"><div class="proj-metric-val">100+</div><div class="proj-metric-label">UGC</div></div>
+      <div class="proj-metric"><div class="proj-metric-val">M级</div><div class="proj-metric-label">播放</div></div>
+      <div class="proj-metric"><div class="proj-metric-val">4部门</div><div class="proj-metric-label">协同</div></div>
+      <div class="proj-metric"><div class="proj-metric-val">100%</div><div class="proj-metric-label">交付</div></div>
+    </div>
+    <div class="proj-body">
+      <div class="proj-badges">
+        <span class="proj-badge" style="color:var(--black);border-color:var(--black)">AgriTech · 无人机+智能农业</span>
+        <span class="proj-badge" style="color:var(--grayL);border-color:var(--border)">核心产线内容负责人 · 2023.06 — 2024.12</span>
+      </div>
+      <div class="proj-cols">
+        <div>
+          <div class="proj-col-title" style="color:var(--black);border-bottom:1px solid var(--black)">背景与挑战</div>
+          <p class="proj-col-text">全球领先农业科技公司。核心专利技术经销商听不懂。把硬核参数翻译为用户价值语言，跨4部门统筹。</p>
+        </div>
+        <div>
+          <div class="proj-col-title" style="color:var(--black);border-bottom:1px solid var(--black)">方法与行动</div>
+          <div class="proj-step"><span class="proj-step-num" style="color:var(--black)">01</span><span class="proj-step-text">自驾仪全案：离心阀→稳定风味省药</span></div>
+          <div class="proj-step"><span class="proj-step-num" style="color:var(--black)">02</span><span class="proj-step-text">跨4部门统筹《核心专利手册》</span></div>
+          <div class="proj-step"><span class="proj-step-num" style="color:var(--black)">03</span><span class="proj-step-text">极云地理2.0线上发布</span></div>
+          <div class="proj-step"><span class="proj-step-num" style="color:var(--black)">04</span><span class="proj-step-text">UGC视频共创100+条</span></div>
+          <div class="proj-step"><span class="proj-step-num" style="color:var(--black)">05</span><span class="proj-step-text">超级农场IP品牌重构</span></div>
+          <div class="proj-step"><span class="proj-step-num" style="color:var(--black)">06</span><span class="proj-step-text">展会预热-体验-直播-转化闭环</span></div>
+        </div>
+      </div>
+      <div class="proj-result" style="border-color:var(--black);background:rgba(10,10,10,.024)">
+        <div class="proj-result-label" style="color:var(--black)">Results</div>
+        <p class="proj-result-text">100%支撑年度发布会。UGC百万播放。专利手册成招商核心武器。</p>
+      </div>
+      <div class="proj-tags">
+        <span class="proj-tag">产品上市</span><span class="proj-tag">跨部门</span><span class="proj-tag">技术翻译</span><span class="proj-tag">渠道赋能</span><span class="proj-tag">品牌IP</span>
+      </div>
+      <div class="proj-gallery-title" style="color:var(--black);border-bottom:1px solid var(--black)">Gallery</div>
+      <p class="proj-gallery-hint">* 替换为真实项目截图</p>
+      <div class="proj-gallery">
+        <div class="proj-gallery-item"><div class="deco"></div><div class="bg-num">01</div><div class="caption"><div class="caption-title">发布会</div><div class="caption-desc">XAAC年度全案</div></div></div>
+        <div class="proj-gallery-item"><div class="deco"></div><div class="bg-num">02</div><div class="caption"><div class="caption-title">自驾仪</div><div class="caption-desc">技术降维翻译</div></div></div>
+        <div class="proj-gallery-item"><div class="deco"></div><div class="bg-num">03</div><div class="caption"><div class="caption-title">极云2.0</div><div class="caption-desc">软件发布</div></div></div>
+        <div class="proj-gallery-item"><div class="deco"></div><div class="bg-num">04</div><div class="caption"><div class="caption-title">专利手册</div><div class="caption-desc">技术资产化</div></div></div>
+        <div class="proj-gallery-item"><div class="deco"></div><div class="bg-num">05</div><div class="caption"><div class="caption-title">田间实拍</div><div class="caption-desc">用户故事采访</div></div></div>
+        <div class="proj-gallery-item"><div class="deco"></div><div class="bg-num">06</div><div class="caption"><div class="caption-title">展会策划</div><div class="caption-desc">武汉农机展</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Project 03 -->
+  <div class="proj-panel" data-proj="2">
+    <div class="proj-cover" style="background:linear-gradient(135deg,#0A0818,#1A1030 50%,#100820)">
+      <div class="proj-cover-deco"><div class="outer"></div><div class="inner"></div></div>
+      <div class="proj-cover-text">
+        <div class="proj-cover-num">03</div>
+        <div class="proj-cover-label">生物医药 · 数字化体验</div>
+        <div class="proj-cover-hint">* 替换为真实项目照片</div>
+      </div>
+    </div>
+    <div class="proj-metrics" style="grid-template-columns:repeat(4,1fr)">
+      <div class="proj-metric"><div class="proj-metric-val" style="color:#FF0000">3×</div><div class="proj-metric-label">UGC</div></div>
+      <div class="proj-metric"><div class="proj-metric-val" style="color:#FF0000">65%</div><div class="proj-metric-label">CTR↑</div></div>
+      <div class="proj-metric"><div class="proj-metric-val" style="color:#FF0000">1.2万</div><div class="proj-metric-label">参与</div></div>
+      <div class="proj-metric"><div class="proj-metric-val" style="color:#FF0000">92%</div><div class="proj-metric-label">渗透</div></div>
+    </div>
+    <div class="proj-body">
+      <div class="proj-badges">
+        <span class="proj-badge" style="color:#FF0000;border-color:#FF0000">医疗大健康 · 数字化</span>
+        <span class="proj-badge" style="color:var(--grayL);border-color:var(--border)">数字化产品策划 · 独立策划</span>
+      </div>
+      <div class="proj-cols">
+        <div>
+          <div class="proj-col-title" style="color:#FF0000;border-bottom:1px solid #FF0000">背景与挑战</div>
+          <p class="proj-col-text">百济企微沦为信息公告板。重构为文化共创社区，策划AI设计大赛，默沙东全年官微策略。</p>
+        </div>
+        <div>
+          <div class="proj-col-title" style="color:#FF0000;border-bottom:1px solid #FF0000">方法与行动</div>
+          <div class="proj-step"><span class="proj-step-num" style="color:#FF0000">01</span><span class="proj-step-text">企微重构：信息聚合→文化共创</span></div>
+          <div class="proj-step"><span class="proj-step-num" style="color:#FF0000">02</span><span class="proj-step-text">搭建6大核心栏目</span></div>
+          <div class="proj-step"><span class="proj-step-num" style="color:#FF0000">03</span><span class="proj-step-text">H5互动测试（1.2万+参与）</span></div>
+          <div class="proj-step"><span class="proj-step-num" style="color:#FF0000">04</span><span class="proj-step-text">AI设计大赛推动认知</span></div>
+          <div class="proj-step"><span class="proj-step-num" style="color:#FF0000">05</span><span class="proj-step-text">默沙东全年官微+双端矩阵</span></div>
+        </div>
+      </div>
+      <div class="proj-result" style="border-color:#FF0000;background:rgba(255,0,0,.024)">
+        <div class="proj-result-label" style="color:#FF0000">Results</div>
+        <p class="proj-result-text">UGC 3倍增长，CTR提升65%，模板使用率80%+，理念渗透92%。</p>
+      </div>
+      <div class="proj-tags">
+        <span class="proj-tag">产品重构</span><span class="proj-tag">AI推广</span><span class="proj-tag">社区</span><span class="proj-tag">H5互动</span>
+      </div>
+      <div class="proj-gallery-title" style="color:#FF0000;border-bottom:1px solid #FF0000">Gallery</div>
+      <p class="proj-gallery-hint">* 替换为真实项目截图</p>
+      <div class="proj-gallery" style="grid-template-columns:repeat(2,1fr)">
+        <div class="proj-gallery-item"><div class="deco"></div><div class="bg-num">01</div><div class="caption"><div class="caption-title" style="color:#FF0000">企微社区</div><div class="caption-desc">文化共创平台</div></div></div>
+        <div class="proj-gallery-item"><div class="deco"></div><div class="bg-num">02</div><div class="caption"><div class="caption-title" style="color:#FF0000">H5互动</div><div class="caption-desc">肿瘤日测试</div></div></div>
+        <div class="proj-gallery-item"><div class="deco"></div><div class="bg-num">03</div><div class="caption"><div class="caption-title" style="color:#FF0000">AI大赛</div><div class="caption-desc">认知落地</div></div></div>
+        <div class="proj-gallery-item"><div class="deco"></div><div class="bg-num">04</div><div class="caption"><div class="caption-title" style="color:#FF0000">官微运营</div><div class="caption-desc">默沙东年度策略</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Project 04 -->
+  <div class="proj-panel" data-proj="3">
+    <div class="proj-cover" style="background:linear-gradient(135deg,#181008,#2A1A08 50%,#201810)">
+      <div class="proj-cover-deco"><div class="outer"></div><div class="inner"></div></div>
+      <div class="proj-cover-text">
+        <div class="proj-cover-num">04</div>
+        <div class="proj-cover-label">用户体验咨询 · 品牌出海</div>
+        <div class="proj-cover-hint">* 替换为真实项目照片</div>
+      </div>
+    </div>
+    <div class="proj-metrics" style="grid-template-columns:repeat(4,1fr)">
+      <div class="proj-metric"><div class="proj-metric-val">万级</div><div class="proj-metric-label">阅读</div></div>
+      <div class="proj-metric"><div class="proj-metric-val">VoC</div><div class="proj-metric-label">洞察</div></div>
+      <div class="proj-metric"><div class="proj-metric-val">SEO</div><div class="proj-metric-label">优化</div></div>
+      <div class="proj-metric"><div class="proj-metric-val">工信部</div><div class="proj-metric-label">峰会</div></div>
+    </div>
+    <div class="proj-body">
+      <div class="proj-badges">
+        <span class="proj-badge" style="color:var(--black);border-color:var(--black)">UX咨询 · 消费电子出海</span>
+        <span class="proj-badge" style="color:var(--grayL);border-color:var(--border)">品牌策划 / 用户研究</span>
+      </div>
+      <div class="proj-cols">
+        <div>
+          <div class="proj-col-title" style="color:var(--black);border-bottom:1px solid var(--black)">背景与挑战</div>
+          <p class="proj-col-text">服务招商银行、Anker等头部客户。VoC洞察→信息架构优化→品牌溢价提升。</p>
+        </div>
+        <div>
+          <div class="proj-col-title" style="color:var(--black);border-bottom:1px solid var(--black)">方法与行动</div>
+          <div class="proj-step"><span class="proj-step-num" style="color:var(--black)">01</span><span class="proj-step-text">《95后信用卡趋势》用研报告</span></div>
+          <div class="proj-step"><span class="proj-step-num" style="color:var(--black)">02</span><span class="proj-step-text">Anker官网VoC→旅程→SEO架构</span></div>
+          <div class="proj-step"><span class="proj-step-num" style="color:var(--black)">03</span><span class="proj-step-text">招商银行体验设计</span></div>
+          <div class="proj-step"><span class="proj-step-num" style="color:var(--black)">04</span><span class="proj-step-text">《Anker出海之路》万级流量</span></div>
+          <div class="proj-step"><span class="proj-step-num" style="color:var(--black)">05</span><span class="proj-step-text">中国用户体验峰会策划</span></div>
+        </div>
+      </div>
+      <div class="proj-result" style="border-color:var(--black);background:rgba(10,10,10,.024)">
+        <div class="proj-result-label" style="color:var(--black)">Results</div>
+        <p class="proj-result-text">用研赋能客户拓展。Anker架构优化提升溢价。行业文章建立专业壁垒。</p>
+      </div>
+      <div class="proj-tags">
+        <span class="proj-tag">用户研究</span><span class="proj-tag">VoC</span><span class="proj-tag">信息架构</span><span class="proj-tag">品牌出海</span>
+      </div>
+      <div class="proj-gallery-title" style="color:var(--black);border-bottom:1px solid var(--black)">Gallery</div>
+      <p class="proj-gallery-hint">* 替换为真实项目截图</p>
+      <div class="proj-gallery" style="grid-template-columns:repeat(2,1fr)">
+        <div class="proj-gallery-item"><div class="deco"></div><div class="bg-num">01</div><div class="caption"><div class="caption-title">用研报告</div><div class="caption-desc">95后信用卡</div></div></div>
+        <div class="proj-gallery-item"><div class="deco"></div><div class="bg-num">02</div><div class="caption"><div class="caption-title">Anker官网</div><div class="caption-desc">VoC架构</div></div></div>
+        <div class="proj-gallery-item"><div class="deco"></div><div class="bg-num">03</div><div class="caption"><div class="caption-title">峰会现场</div><div class="caption-desc">中国用户体验峰会</div></div></div>
+        <div class="proj-gallery-item"><div class="deco"></div><div class="bg-num">04</div><div class="caption"><div class="caption-title">深度文章</div><div class="caption-desc">从制造到智造</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ARTICLES ═══ -->
+<section id="articles" class="articles">
+  <h2 class="section-title" style="margin-bottom:8px">文章<span class="dot">·</span>作品</h2>
+  <p class="articles-sub">深度行业洞察、用研报告与产品演示视频</p>
+  <div class="articles-grid">
+    <a href="#" class="article-card"><div class="article-type">📄 文章</div><div class="article-title">Anker 的品牌出海之路</div><div class="article-desc">从中国制造到中国智造</div><div class="article-arrow">→</div></a>
+    <a href="#" class="article-card"><div class="article-type">📄 文章</div><div class="article-title">95后信用卡使用趋势</div><div class="article-desc">用研报告 · 前瞻洞察</div><div class="article-arrow">→</div></a>
+    <a href="#" class="article-card"><div class="article-type">📄 文章</div><div class="article-title">CEM 是什么</div><div class="article-desc">客户体验管理深度解析</div><div class="article-arrow">→</div></a>
+    <a href="#" class="article-card video"><div class="article-type">🎬 视频</div><div class="article-title">打工者工具包产品演示</div><div class="article-desc">小程序功能 Walkthrough</div><div class="article-arrow">→</div></a>
+    <a href="#" class="article-card video"><div class="article-type">🎬 视频</div><div class="article-title">极飞 XAAC 发布会</div><div class="article-desc">年度产品发布全案</div><div class="article-arrow">→</div></a>
+    <a href="#" class="article-card"><div class="article-type">📄 文章</div><div class="article-title">从中国制造到中国智造</div><div class="article-desc">深度行业洞察</div><div class="article-arrow">→</div></a>
+  </div>
+</section>
+
+<!-- ═══ BELIEF ═══ -->
+<section id="belief" class="belief">
+  <div class="belief-quote">"</div>
+  <div class="belief-inner">
+    <div class="belief-tag">为什么选择 AI</div>
+    <p class="belief-headline">专业知识不是不存在，而是普通人<strong>很难理解和使用</strong>。</p>
+    <p class="belief-body">我选择用 AI + 工具型产品缩小这种认知鸿沟。做有产出的事，用落地方法解决真实���题。</p>
+    <div class="belief-links">
+      <a href="#" class="belief-link">Email</a>
+      <a href="#" class="belief-link">LinkedIn</a>
+      <a href="#" class="belief-link">微信</a>
+    </div>
+    <div class="belief-copy">王燕平 © 2025</div>
+  </div>
+</section>
+
+<script>
+/* ═══ PARTICLE CANVAS ═══ */
+(function(){
+  const cv=document.getElementById('heroCanvas');
+  if(!cv)return;
+  const ctx=cv.getContext('2d');
+  const color='255,0,0';
+  let w,h,pts=[],t=0,anim;
+  const mouse={x:-9e3,y:-9e3};
+  const count=window.innerWidth<768?30:60;
+
+  function resize(){
+    w=cv.width=cv.parentElement.offsetWidth;
+    h=cv.height=cv.parentElement.offsetHeight;
+  }
+  resize();
+  for(let i=0;i<count;i++){
+    pts.push({x:Math.random()*2000,y:Math.random()*2000,vx:(Math.random()-0.5)*0.2,vy:(Math.random()-0.5)*0.2,sz:Math.random()*3+1});
+  }
+  function loop(){
+    ctx.clearRect(0,0,w,h);t+=0.003;
+    pts.forEach(function(p){
+      const ang=Math.sin(p.x*0.002+t)*Math.cos(p.y*0.002+t*0.7)*Math.PI;
+      p.vx+=Math.cos(ang)*0.06;p.vy+=Math.sin(ang)*0.06;
+      const dx=mouse.x-p.x,dy=mouse.y-p.y,d=Math.sqrt(dx*dx+dy*dy);
+      if(d<140&&d>0){p.vx+=dx/d*0.02;p.vy+=dy/d*0.02;}
+      p.vx*=0.97;p.vy*=0.97;p.x+=p.vx;p.y+=p.vy;
+      if(p.x<-10)p.x=w+10;if(p.x>w+10)p.x=-10;
+      if(p.y<-10)p.y=h+10;if(p.y>h+10)p.y=-10;
+      ctx.fillStyle='rgba('+color+',0.12)';
+      ctx.fillRect(p.x-p.sz/2,p.y-p.sz/2,p.sz,p.sz);
+    });
+    for(let i=0;i<pts.length;i++){
+      for(let j=i+1;j<pts.length;j++){
+        const dx=pts[i].x-pts[j].x,dy=pts[i].y-pts[j].y,d2=dx*dx+dy*dy;
+        if(d2<5000){
+          ctx.beginPath();ctx.moveTo(pts[i].x,pts[i].y);ctx.lineTo(pts[j].x,pts[j].y);
+          ctx.strokeStyle='rgba('+color+','+(1-d2/5000)*0.05+')';ctx.lineWidth=0.5;ctx.stroke();
+        }
+      }
+    }
+    anim=requestAnimationFrame(loop);
+  }
+  loop();
+  window.addEventListener('resize',resize);
+  cv.addEventListener('mousemove',function(e){
+    const r=cv.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top;
+  });
+})();
+
+/* ═══ HERO CAROUSEL ═══ */
+var heroSlides=[
+  {title:"问题驱动型\nAI 产品经理",desc:"专注用 AI 技术降低普通人获取专业信息的门槛。沟通时有「E」之灵动，钻研时有「I」之严谨。"},
+  {title:"独立完成\n0→1 产品闭环",desc:"《打工者生存工具包》AI 法律小程序，5000+ 用户。RAG + 大模型 API + 13种计算器 + 智能文书，全栈独立开发。"},
+  {title:"农业 · 医疗\n法律 · 消费电子",desc:"极飞科技、百济神州、默沙东、Anker——每个行业都在解决同一个问题：让专业知识触手可及。"},
+  {title:"用 AI 缩小\n认知鸿沟",desc:"致力于将复杂技术与专业知识普惠化，用落地方法解决真实问题。继续在 AI 应用产品方向深耕。"},
+];
+var heroIdx=0;
+var heroTimer=setInterval(nextHero,4500);
+
+function nextHero(){heroIdx=(heroIdx+1)%heroSlides.length;renderHero();}
+function resetHero(i){heroIdx=i;clearInterval(heroTimer);heroTimer=setInterval(nextHero,4500);renderHero();}
+
+function renderHero(){
+  var s=heroSlides[heroIdx];
+  var title=document.getElementById('heroTitle');
+  var desc=document.getElementById('heroDesc');
+  var bar=document.getElementById('heroBar');
+  title.textContent=s.title;title.style.animation='none';title.offsetHeight;title.style.animation='fadeIn 0.5s ease';
+  desc.textContent=s.desc;desc.style.animation='none';desc.offsetHeight;desc.style.animation='fadeIn 0.5s ease 0.1s both';
+  bar.style.width=((heroIdx+1)/heroSlides.length*100)+'%';
+  document.querySelectorAll('.hero-tab').forEach(function(btn,i){
+    btn.classList.toggle('active',i===heroIdx);
+  });
+}
+document.querySelectorAll('.hero-tab').forEach(function(btn,i){
+  btn.addEventListener('click',function(){resetHero(i);});
+});
+
+/* ═══ PROJECT SWITCHER ═══ */
+var projIdx=0;
+var projData=[
+  {num:'01',title:'打工者生存工具包',accent:'#FF0000'},
+  {num:'02',title:'极飞科技',accent:'#0A0A0A'},
+  {num:'03',title:'百济神州 & 默沙东',accent:'#FF0000'},
+  {num:'04',title:'ETU 咨询 & Anker',accent:'#0A0A0A'},
+];
+
+function renderProject(){
+  var d=projData[projIdx];
+  document.getElementById('projNum').textContent=d.num;
+  document.getElementById('projNum').style.color=d.accent;
+  document.getElementById('projTitle').textContent=d.title;
+  document.getElementById('projCount').textContent=(projIdx+1)+'/'+projData.length;
+  document.getElementById('projPrev').classList.toggle('disabled',projIdx===0);
+  document.getElementById('projNext').classList.toggle('disabled',projIdx===projData.length-1);
+  document.querySelectorAll('.proj-panel').forEach(function(panel,i){
+    panel.classList.toggle('active',i===projIdx);
+  });
+  document.querySelectorAll('.proj-dot').forEach(function(dot,i){
+    dot.classList.toggle('active',i===projIdx);
+    dot.style.background=i===projIdx?projData[i].accent:'transparent';
+  });
+}
+
+function changeProject(dir){
+  var next=projIdx+dir;
+  if(next<0||next>=projData.length)return;
+  projIdx=next;renderProject();
+}
+function goProject(i){projIdx=i;renderProject();}
+</script>
+</body>
+</html>
